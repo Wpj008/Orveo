@@ -1,0 +1,1 @@
+{"name":"orveo-website","private":true,"type":"module","scripts":{"build":"node build.mjs","dev":"node build.mjs && node serve.mjs"},"dependencies":{"qrcode":"^1.5.4"}}
