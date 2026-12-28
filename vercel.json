@@ -1,0 +1,26 @@
+{
+    "framework": null,
+    "installCommand": "npm ci && npm --prefix backend ci",
+    "buildCommand": "npm run build:web",
+    "outputDirectory": "dist",
+    "routes": [
+      {
+        "src": "/(sw\\.js|index\\.html|manifest\\.webmanifest)",
+        "headers": {
+          "Cache-Control": "no-cache"
+        },
+        "continue": true
+      },
+      {
+        "src": "/(api|auth)/(.*)",
+        "dest": "/api/orveo?__orveo_path=/$1/$2"
+      },
+      {
+        "handle": "filesystem"
+      },
+      {
+        "src": "/.*",
+        "dest": "/index.html"
+      }
+    ]
+  }

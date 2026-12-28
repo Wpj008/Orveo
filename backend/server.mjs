@@ -87,4 +87,13 @@ app.use('/api',(_req,res)=>res.status(404).json({error:'Route inconnue'}));app.u
 app.use(express.static(root,{setHeaders:(res,file)=>{if(file.endsWith('sw.js')||file.endsWith('index.html'))res.set('Cache-Control','no-cache')}}));
 app.get(/.*/,(_req,res)=>fs.existsSync(path.join(root,'index.html'))?res.sendFile(path.join(root,'index.html')):res.status(503).send('Exécutez npm run build:web à la racine.'));
 app.use((err,req,res,next)=>{if(res.headersSent)return next(err);res.status(500).json({error:'Erreur serveur. Réessayez.'})});
-app.listen(port,()=>console.log('Orvéo démarré sur le port '+port+' · Google '+(configured?'configuré':'non configuré')));
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  app.listen(port, () => {
+    console.log('Orvéo démarré sur le port ' + port);
+  });
+}
+
+export default app;
